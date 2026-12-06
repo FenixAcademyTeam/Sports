@@ -1148,3 +1148,10 @@ h1,h2{ font-style:italic; font-weight:800; }
 }
 .team-copy:hover{ box-shadow:inset 0 0 0 2px var(--accent); }
 .team-error{ grid-column:1/-1; margin:0; font-size:0.85rem; color:var(--text-faint); }
+
+/* Equipos: 2 filas de 3 Pokémon */
+.mon-grid{ grid-template-columns:repeat(3,1fr); }
+.mon-art{ height:150px; }
+.mon-art img{ height:142px; }
+@media (max-width:900px){ .mon-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .mon-grid{ grid-template-columns:1fr; } }
