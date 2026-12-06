@@ -48,102 +48,90 @@
     <div class="wrap">
       <p class="eyebrow">Historial del equipo</p>
       <h1>Temporadas anteriores</h1>
-      <p>Un repaso temporada a temporada de la evolución de Fénix Academy y de los logros que va sumando cada integrante en el camino.</p>
+      <p>Un repaso por regulación y temporada de la evolución de Fénix Academy y de los logros que va sumando cada integrante en el camino.</p>
     </div>
   </section>
 
   <section class="seasons">
     <div class="wrap">
-      <div class="seasons-list">
+      <div class="regulations">
 
-        <!-- Temporada 3 — actual -->
-        <article class="season-card">
-          <div class="season-head">
-            <div class="season-head-left">
-              <span class="season-num">03</span>
-              <div class="season-title">
-                <h3>Temporada M-5</h3>
-                <span>Del 04/08/2026 al 08/09/2026</span>
-              </div>
-            </div>
+        <!-- Para agregar otra regulación, copia un bloque <details class="regulation"> completo. -->
+        <details class="regulation">
+          <summary>
+            <span class="reg-name">Regulación M-B</span>
+            <span class="reg-meta">Temporadas M-3 · M-4 · M-5</span>
             <span class="season-status is-active">En curso</span>
-          </div>
-          <p class="season-summary">Con el roster consolidado — Nelly 7w7, Danny Girl y Chayansito — el equipo empieza a competir en serio y llega su primer resultado.</p>
-          <p class="results-caption">🏆 <strong>Chayansito</strong> — Campeón PokeBell 2, 08 ago 2026</p>
-          <p class="results-note">Los resultados se publicarán al cerrar la temporada.</p>
-        </article>
-
-        <!-- Temporada 2 -->
-        <article class="season-card">
-          <div class="season-head">
-            <div class="season-head-left">
-              <span class="season-num">02</span>
-              <div class="season-title">
-                <h3>Temporada M-4</h3>
-                <span>Del 07/07/2026 al 04/08/2026</span>
+            <span class="reg-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="regulation-body">
+          <article class="season-card">
+            <div class="season-head">
+              <div class="season-head-left">
+                <span class="season-num">M-5</span>
+                <div class="season-title">
+                  <h3>Tercera temporada</h3>
+                  <span>Del 04/08/2026 al 08/09/2026</span>
+                </div>
               </div>
+              <span class="season-status is-active">En curso</span>
             </div>
-            <span class="season-status">Finalizada</span>
-          </div>
-          <p class="season-summary">Primeras participaciones en torneos comunitarios, enfocados en sumar experiencia y ajustar equipos frente a rivales reales.</p>
-          <div class="results-table-wrap">
-            <table class="results-table">
-              <thead>
-                <tr><th>Jugador</th><th>Nivel</th><th class="col-num">Rango</th><th class="col-num">Puntos</th></tr>
-              </thead>
-              <tbody>
-              <tr>
-                <td>Nelly 7w7</td>
-                <td>Ultrabola</td>
-                <td class="col-num">4</td>
-                <td class="col-num">—</td>
-              </tr>
-              <tr>
-                <td>Chayansito</td>
-                <td>Masterbola</td>
-                <td class="col-num">4</td>
-                <td class="col-num">1698.829</td>
-              </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <!-- Temporada 1 -->
-        <article class="season-card">
-          <div class="season-head">
-            <div class="season-head-left">
-              <span class="season-num">01</span>
-              <div class="season-title">
-                <h3>Temporada M-3</h3>
-                <span>Del 16/06/2026 al 07/07/2026</span>
+            <p class="season-summary">Con el roster consolidado — Nelly 7w7, Danny Girl y Chayansito — el equipo empieza a competir en serio y llega su primer resultado.</p>
+            <p class="results-caption">🏆 <strong>Chayansito</strong> — Campeón PokeBell 2, 08 ago 2026</p>
+            <p class="results-note">Los resultados se publicarán al cerrar la temporada.</p>
+          </article>
+          <article class="season-card">
+            <div class="season-head">
+              <div class="season-head-left">
+                <span class="season-num">M-4</span>
+                <div class="season-title">
+                  <h3>Segunda temporada</h3>
+                  <span>Del 07/07/2026 al 04/08/2026</span>
+                </div>
               </div>
+              <span class="season-status">Finalizada</span>
             </div>
-            <span class="season-status">Finalizada</span>
+            <p class="season-summary">Primeras participaciones en torneos comunitarios, enfocados en sumar experiencia y ajustar equipos frente a rivales reales.</p>
+            <ul class="result-chips">
+              <li class="result-chip tier-master">
+                <span class="rank-icon"><img src="https://raw.githubusercontent.com/FenixAcademyTeam/Sports/refs/heads/main/Images/rango-masterbola.png" alt="" onerror="this.remove()"></span>
+                <span class="chip-main"><strong>Chayansito</strong><small>Nivel Masterbola · Rango 4</small></span>
+                <span class="chip-pts"><b>1698.829</b><small>puntos</small></span>
+              </li>
+              <li class="result-chip tier-ultra">
+                <span class="rank-icon"><img src="https://raw.githubusercontent.com/FenixAcademyTeam/Sports/refs/heads/main/Images/rango-ultrabola.png" alt="" onerror="this.remove()"></span>
+                <span class="chip-main"><strong>Nelly 7w7</strong><small>Nivel Ultrabola · Rango 4</small></span>
+                <span class="chip-pts"><b class="is-empty">—</b><small>sin puntaje</small></span>
+              </li>
+            </ul>
+          </article>
+          <article class="season-card">
+            <div class="season-head">
+              <div class="season-head-left">
+                <span class="season-num">M-3</span>
+                <div class="season-title">
+                  <h3>Primera temporada</h3>
+                  <span>Del 16/06/2026 al 07/07/2026</span>
+                </div>
+              </div>
+              <span class="season-status">Finalizada</span>
+            </div>
+            <p class="season-summary">Creación de Fénix Academy. El roster se forma y empieza a entrenar: teambuilding, revisión de replays y las primeras partidas.</p>
+            <ul class="result-chips">
+              <li class="result-chip tier-master">
+                <span class="rank-icon"><img src="https://raw.githubusercontent.com/FenixAcademyTeam/Sports/refs/heads/main/Images/rango-masterbola.png" alt="" onerror="this.remove()"></span>
+                <span class="chip-main"><strong>Chayansito</strong><small>Nivel Masterbola · Rango 4</small></span>
+                <span class="chip-pts"><b>1746.537</b><small>puntos</small></span>
+              </li>
+              <li class="result-chip tier-master">
+                <span class="rank-icon"><img src="https://raw.githubusercontent.com/FenixAcademyTeam/Sports/refs/heads/main/Images/rango-masterbola.png" alt="" onerror="this.remove()"></span>
+                <span class="chip-main"><strong>Nelly 7w7</strong><small>Nivel Masterbola · Rango 4</small></span>
+                <span class="chip-pts"><b>1633.455</b><small>puntos</small></span>
+              </li>
+            </ul>
+          </article>
           </div>
-          <p class="season-summary">Creacion de Fénix Academy. El roster se forma y empieza a entrenar: teambuilding, revisión de replays y las primeras partidas.</p>
-          <div class="results-table-wrap">
-            <table class="results-table">
-              <thead>
-                <tr><th>Jugador</th><th>Nivel</th><th class="col-num">Rango</th><th class="col-num">Puntos</th></tr>
-              </thead>
-              <tbody>
-              <tr>
-                <td>Nelly 7w7</td>
-                <td>Masterbola</td>
-                <td class="col-num">4</td>
-                <td class="col-num">1633.455</td>
-              </tr>
-              <tr>
-                <td>Chayansito</td>
-                <td>Masterbola</td>
-                <td class="col-num">4</td>
-                <td class="col-num">1746.537</td>
-              </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
+        </details>
 
       </div>
     </div>

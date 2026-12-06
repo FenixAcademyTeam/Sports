@@ -1037,3 +1037,54 @@ h1,h2{ font-style:italic; font-weight:800; }
 }
 .team-paste:hover{ background:#fff; }
 .team-paste:focus-visible{ outline-offset:-6px; }
+
+/* ==========================================================================
+   Temporadas v3: regulaciones desplegables + botones de resultado
+   ========================================================================== */
+.regulations{ display:flex; flex-direction:column; gap:20px; }
+.regulation{ background:var(--bg-alt); border-left:5px solid var(--violet); }
+.regulation > summary{
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  padding:22px 26px; cursor:pointer; list-style:none;
+}
+.regulation > summary::-webkit-details-marker{ display:none; }
+.regulation > summary:hover{ background:var(--surface); }
+.regulation > summary:focus-visible{ outline:2px solid var(--violet); outline-offset:-4px; }
+.reg-name{ font-family:var(--font-display); font-weight:800; font-style:italic; text-transform:uppercase; font-size:clamp(1.8rem,4vw,2.6rem); line-height:1; }
+.reg-meta{ font-family:var(--font-display); font-weight:600; font-size:1.05rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); flex:1; }
+.reg-chevron{ width:12px; height:12px; border-right:3px solid var(--text); border-bottom:3px solid var(--text); transform:rotate(45deg); margin:0 6px 4px; transition:transform .2s ease; }
+.regulation[open] > summary .reg-chevron{ transform:rotate(-135deg); margin-bottom:-4px; }
+.regulation[open] > summary{ border-bottom:1px solid var(--line); }
+.regulation-body{ display:flex; flex-direction:column; gap:1px; background:var(--line); }
+.regulation-body .season-card{ background:var(--bg-alt); }
+.season-num{ font-style:italic; font-size:2.8rem; }
+
+.result-chips{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; }
+.result-chip{
+  --tier:var(--text-dim);
+  display:flex; align-items:center; gap:14px;
+  padding:12px 18px 12px 12px;
+  background:var(--surface); border-left:4px solid var(--tier);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+}
+.tier-master{ --tier:#b86bff; }
+.tier-ultra{ --tier:#f1c77a; }
+.tier-super{ --tier:#3fb6ff; }
+.tier-poke{ --tier:#ff6b4a; }
+.rank-icon{
+  flex:none; width:48px; height:48px; border-radius:50%;
+  display:grid; place-items:center;
+  background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);
+  box-shadow:inset 0 0 0 2px var(--tier);
+}
+.rank-icon img{ width:40px; height:40px; object-fit:contain; }
+.chip-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.chip-main strong{ font-family:var(--font-display); font-weight:700; font-size:1.35rem; letter-spacing:0.04em; text-transform:uppercase; line-height:1.1; }
+.chip-main small,.chip-pts small{ font-size:0.8rem; color:var(--text-dim); }
+.chip-pts{ display:flex; flex-direction:column; align-items:flex-end; font-variant-numeric:tabular-nums; }
+.chip-pts b{ font-family:var(--font-display); font-weight:800; font-size:1.55rem; line-height:1; color:var(--tier); }
+.chip-pts b.is-empty{ color:var(--text-faint); }
+@media (max-width:640px){
+  .regulation > summary{ padding:18px; gap:10px; }
+  .reg-meta{ flex-basis:100%; order:3; }
+}
