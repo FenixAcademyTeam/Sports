@@ -54,15 +54,18 @@
   <section class="teams">
     <div class="wrap">
       <div class="teams-list">
+      <!-- Para agregar un equipo, copia un bloque <details class="team-card"> completo y cambia el nombre, el color (--accent), el .txt y el enlace del pokepaste. -->
 
-      <article class="team-card" style="--accent:var(--t-fairy)">
-        <header class="team-head">
+      <details class="team-card" style="--accent:var(--t-fairy)">
+        <summary class="team-head">
           <div>
             <p class="team-player">Chayansito</p>
             <h2>Champs</h2>
           </div>
           <span class="team-meta">Pokémon Champions · Dobles</span>
-        </header>
+          <span class="team-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="team-body">
         <div class="mon-grid" data-paste="Teams/chayansito.txt"><ul class="team-mons"><li>Charizard</li><li>Aerodactyl</li><li>Garchomp</li><li>Sylveon</li><li>Kingambit</li><li>Farigiraf</li></ul></div>
         <div class="team-notes">
           <p>Aquí va la explicación del equipo: la idea general, el plan de juego y los leads recomendados.</p>
@@ -71,15 +74,18 @@
           <a class="team-paste" href="https://pokepast.es/20d39b38472bc241" target="_blank" rel="noopener">Ver pokepaste</a>
           <button class="team-copy" type="button" hidden>Copiar paste</button>
         </div>
-      </article>
-      <article class="team-card" style="--accent:var(--t-poison)">
-        <header class="team-head">
+      </div>
+      </details>
+      <details class="team-card" style="--accent:var(--t-poison)">
+        <summary class="team-head">
           <div>
             <p class="team-player">Nelly 7w7</p>
             <h2>Wet Ones</h2>
           </div>
           <span class="team-meta">Pokémon Champions · Dobles</span>
-        </header>
+          <span class="team-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="team-body">
         <div class="mon-grid" data-paste="Teams/nelly.txt"><ul class="team-mons"><li>Dragalge</li><li>Sylveon</li><li>Garchomp</li><li>Whimsicott</li><li>Aerodactyl</li><li>Gholdengo</li></ul></div>
         <div class="team-notes">
           <p>Aquí va la explicación del equipo: la idea general, el plan de juego y los leads recomendados.</p>
@@ -88,7 +94,8 @@
           <a class="team-paste" href="https://pokepast.es/a85cd830bc3e61df" target="_blank" rel="noopener">Ver pokepaste</a>
           <button class="team-copy" type="button" hidden>Copiar paste</button>
         </div>
-      </article>
+      </div>
+      </details>
 
       </div>
     </div>

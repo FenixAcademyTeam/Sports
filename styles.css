@@ -1155,3 +1155,30 @@ h1,h2{ font-style:italic; font-weight:800; }
 .mon-art img{ height:142px; }
 @media (max-width:900px){ .mon-grid{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:560px){ .mon-grid{ grid-template-columns:1fr; } }
+
+/* Equipos desplegables */
+details.team-card{ padding:0; }
+.team-card > summary.team-head{
+  list-style:none; cursor:pointer; margin:0; padding:28px 30px; align-items:center;
+}
+.team-card > summary::-webkit-details-marker{ display:none; }
+.team-card > summary:hover{ background:rgba(255,255,255,0.04); }
+.team-card > summary:focus-visible{ outline:2px solid var(--accent); outline-offset:-6px; }
+.team-head > div{ flex:1; }
+.team-chevron{ width:12px; height:12px; flex:none; border-right:3px solid var(--text); border-bottom:3px solid var(--text); transform:rotate(45deg); margin:0 6px 4px; transition:transform .2s ease; }
+.team-card[open] > summary .team-chevron{ transform:rotate(-135deg); margin-bottom:-4px; }
+.team-card[open] > summary.team-head{ border-bottom:1px solid var(--line); }
+.team-body{ padding:26px 30px 30px; }
+@media (max-width:640px){ .team-card > summary.team-head{ padding:22px 20px; } .team-body{ padding:20px 20px 24px; } }
+
+/* Regulaciones con póster */
+.regulation > summary{ position:relative; isolation:isolate; overflow:hidden; min-height:210px; align-items:flex-end; }
+.regulation > summary::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg,rgba(7,3,4,0.94) 0,rgba(7,3,4,0.6) 45%,rgba(7,3,4,0.1) 100%);
+}
+.reg-poster{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .4s ease; }
+.regulation > summary:hover{ background:none; }
+.regulation > summary:hover .reg-poster{ transform:scale(1.03); }
+.regulation.no-poster > summary{ min-height:0; }
+@media (max-width:640px){ .regulation > summary{ min-height:170px; } }
