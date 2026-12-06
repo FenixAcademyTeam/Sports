@@ -44,7 +44,7 @@ Level: 50
 - Imprison  
 - Trick Room  
 
-Koroliev @ Focus Sash  
+Koroliev (Kingambit) @ Focus Sash  
 Ability: Defiant  
 EVs: 32 HP / 32 Atk / 2 SpD  
 Adamant Nature  
