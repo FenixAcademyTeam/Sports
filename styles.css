@@ -1209,3 +1209,57 @@ details.team-card{ padding:0; }
 }
 .player-info{ display:flex; flex-direction:column; flex:1; padding:24px 28px 28px; }
 .player-info .player-name{ margin:0 0 6px; }
+
+/* ==========================================================================
+   TriLocke: gráfica de puntos + tarjetas de jugador
+   ========================================================================== */
+.tl-body{ padding:22px 24px 12px; }
+.tl-legend{ display:flex; gap:22px; flex-wrap:wrap; margin-bottom:10px; font-family:var(--font-display); font-weight:700; font-size:1.05rem; letter-spacing:0.08em; text-transform:uppercase; }
+.tl-legend span::before{ content:""; display:inline-block; width:20px; height:4px; background:var(--pc); margin-right:8px; vertical-align:middle; }
+.tl-chart{ position:relative; touch-action:pan-y; min-height:250px; }
+.tl-chart svg{ display:block; }
+.tl-chart text{ font-family:var(--font-display); font-size:13px; fill:var(--text-faint); }
+.tl-grid{ stroke:var(--line); stroke-width:1; }
+.tl-zero{ stroke:var(--line-strong); stroke-width:1.5; }
+.tl-future{ fill:rgba(255,255,255,0.03); }
+.tl-day.is-future{ opacity:0.5; }
+.tl-line{ fill:none; stroke:var(--pc); stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+.tl-dot{ fill:var(--pc); }
+.tl-dot.is-last{ stroke:var(--bg-alt); stroke-width:2; }
+.tl-x{ stroke:var(--pc); stroke-width:3; stroke-linecap:round; }
+.tl-chart .tl-val{ fill:var(--pc); font-weight:700; font-size:15px; }
+.tl-guide{ stroke:var(--text-faint); stroke-dasharray:3 4; opacity:0; }
+.tl-guide.on{ opacity:1; }
+.tl-tip{
+  position:absolute; top:8px; min-width:140px; padding:8px 12px; pointer-events:none; opacity:0;
+  background:var(--bg-alt); border:1px solid var(--line-strong); font-size:0.85rem;
+}
+.tl-tip.on{ opacity:1; }
+.tl-tip strong{ display:block; margin-bottom:4px; font-family:var(--font-display); font-size:1rem; letter-spacing:0.08em; text-transform:uppercase; }
+.tl-tip div{ display:flex; align-items:center; gap:8px; }
+.tl-tip i{ width:10px; height:10px; background:var(--pc); flex:none; }
+.tl-tip b{ margin-left:auto; padding-left:14px; font-variant-numeric:tabular-nums; }
+
+.tl-players{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+.tl-player{
+  display:flex; flex-direction:column; gap:14px; padding:16px 18px 18px;
+  background:var(--surface); border-top:4px solid var(--pc);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+}
+.tl-player.is-drop{ opacity:0.78; }
+.tl-p-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.tl-name{ font-family:var(--font-display); font-weight:800; font-style:italic; font-size:1.7rem; text-transform:uppercase; line-height:1; }
+.tl-score b{ font-family:var(--font-display); font-weight:800; font-size:2.2rem; line-height:1; color:var(--pc); font-variant-numeric:tabular-nums; }
+.tl-score small{ margin-left:4px; color:var(--text-dim); font-size:0.8rem; }
+.tl-win{ display:flex; flex-direction:column; gap:4px; }
+.tl-win b{ font-family:var(--font-display); font-weight:800; font-size:1.9rem; line-height:1; }
+.tl-win .tl-drop{ color:#ff5a6a; letter-spacing:0.1em; }
+.tl-win small{ font-size:0.8rem; color:var(--text-dim); }
+.tl-bar{ height:6px; margin-top:4px; background:rgba(255,255,255,0.08); }
+.tl-bar i{ display:block; height:100%; background:var(--pc); }
+.tl-stats{ display:flex; gap:20px; flex-wrap:wrap; list-style:none; margin:0; padding:12px 0 0; border-top:1px solid var(--line); }
+.tl-stats li{ display:flex; align-items:center; gap:6px; }
+.tl-stats svg{ width:20px; height:20px; color:var(--text-dim); flex:none; }
+.tl-stats strong{ font-family:var(--font-display); font-size:1.3rem; }
+.tl-stats small{ font-size:0.78rem; color:var(--text-dim); }
+@media (max-width:760px){ .tl-players{ grid-template-columns:1fr; } .tl-body{ padding:18px 16px 8px; } }
