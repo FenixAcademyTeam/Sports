@@ -1182,3 +1182,30 @@ details.team-card{ padding:0; }
 .regulation > summary:hover .reg-poster{ transform:scale(1.03); }
 .regulation.no-poster > summary{ min-height:0; }
 @media (max-width:640px){ .regulation > summary{ min-height:170px; } }
+
+/* ==========================================================================
+   Roster con retratos + color único por jugador
+   ========================================================================== */
+:root{ --c-nelly:#b266ff; --c-danny:#3ddc84; --c-chayansito:#ff8a1f; }
+
+.player-card{ padding:0; }
+.player-photo{
+  position:relative; margin:0; aspect-ratio:1/1; overflow:hidden;
+  border-bottom:3px solid var(--accent);
+  background:
+    radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 50%,transparent),transparent 65%),
+    linear-gradient(180deg,rgba(0,0,0,0.1),rgba(0,0,0,0.55));
+}
+.player-photo img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%;
+  z-index:1; transition:transform .35s ease;
+}
+.player-card:hover .player-photo img{ transform:scale(1.04); }
+.player-photo .player-num{
+  position:absolute; right:14px; top:8px; z-index:0; pointer-events:none;
+  font-family:var(--font-display); font-weight:800; font-style:italic;
+  font-size:9rem; line-height:0.9;
+  color:transparent; -webkit-text-stroke:2px var(--accent); opacity:0.5;
+}
+.player-info{ display:flex; flex-direction:column; flex:1; padding:24px 28px 28px; }
+.player-info .player-name{ margin:0 0 6px; }
