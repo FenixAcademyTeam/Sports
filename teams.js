@@ -18,7 +18,7 @@
       const [left, item] = lines[0].split(" @ ");
       const head = left.trim().replace(/\s*\((M|F)\)\s*$/, "");
       const p = head.match(/^(.*)\(([^()]+)\)\s*$/);
-      const mon = { species: (p ? p[2] : head).trim(), item: (item || "").trim(), moves: [] };
+      const mon = { nick: p ? p[1].trim() : "", species: (p ? p[2] : head).trim(), item: (item || "").trim(), moves: [] };
       lines.slice(1).forEach((l) => {
         if (l.startsWith("- ")) mon.moves.push(l.slice(2).trim());
         else if (/^Ability:/i.test(l)) mon.ability = l.split(":")[1].trim();
@@ -64,7 +64,7 @@
 
   function card(m, d) {
     const types = (d && d.types) || [];
-    const src = d && d.id ? CHAMP + d.id + ".png" : (d && d.img) || "";
+    const src = d && d.id ? CHAMP + d.id + ".webp" : (d && d.img) || "";
     const art = src
       ? `<img src="${src}" data-fb="${esc((d && d.img) || "")}" alt="${esc(m.species)}" loading="lazy" onerror="var f=this.dataset.fb;if(f&&this.src!==f){this.src=f}else{this.remove()}">`
       : `<span class="mon-fallback">?</span>`;
@@ -72,7 +72,7 @@
     const sub = [m.ability, m.nature].filter(Boolean).map(esc).join(" · ");
     return `<div class="mon-card"${types[0] ? ` style="--tc:var(--t-${types[0]})"` : ""}>
       <div class="mon-art">${art}${megaSlug(m) ? MEGA : ""}</div>
-      <h3 class="mon-name">${esc(m.species)}</h3>
+      <h3 class="mon-name">${esc(m.nick || m.species)}</h3>${m.nick ? `<p class="mon-species">${esc(m.species)}</p>` : ""}
       <div class="mon-types">${types.map((t) => `<span class="type-pill type-${t}">${TYPES[t] || t}</span>`).join("")}</div>
       ${item}${sub ? `<p class="mon-sub">${sub}</p>` : ""}
       ${m.moves.length ? `<ul class="mon-moves">${m.moves.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
@@ -80,7 +80,7 @@
   }
 
   // Icono de Mega Evolución para los paneles
-  const MEGA = '<span class="mon-mega" title="Mega Evolución"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43e0c8"/><stop offset=".55" stop-color="#b48cff"/><stop offset="1" stop-color="#ff8fb8"/></linearGradient></defs><path d="M12 1.5C5.5 6 4.5 14.5 12 22.5c7.500-8 6.500-16.500 0-21Z" fill="url(#tpg)"/><path d="M12 6v11" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg></span>';
+  const MEGA = '<img class="mon-mega" src="https://raw.githubusercontent.com/FenixAcademyTeam/Sports/refs/heads/main/Images/MegaIcono.png" alt="Mega Evolución" title="Mega Evolución" onerror="this.remove()">';
   document.querySelectorAll("[data-paste]").forEach(async (grid) => {
     try {
       const res = await fetch(grid.dataset.paste);
