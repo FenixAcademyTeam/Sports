@@ -1,6 +1,7 @@
 // Fénix Academy — equipos: lee un pokepaste (txt) y dibuja cada Pokémon con PokeAPI
 (() => {
   const API = "https://pokeapi.co/api/v2/pokemon/";
+  const CHAMP = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/icons/";
   const ITEMS = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/";
   const TYPES = { normal:"Normal", fire:"Fuego", water:"Agua", grass:"Planta", electric:"Eléctrico", ice:"Hielo",
     fighting:"Lucha", poison:"Veneno", ground:"Tierra", flying:"Volador", psychic:"Psíquico", bug:"Bicho",
@@ -44,16 +45,17 @@
 
   async function getMon(slugs) {
     for (const s of slugs) {
-      try { const c = localStorage.getItem("fx:" + s); if (c) return JSON.parse(c); } catch (e) {}
+      try { const c = localStorage.getItem("fx2:" + s); if (c) return JSON.parse(c); } catch (e) {}
       try {
         const r = await fetch(API + s);
         if (!r.ok) continue;
         const j = await r.json();
         const d = {
+          id: j.id,
           img: (j.sprites.other && j.sprites.other["official-artwork"].front_default) || j.sprites.front_default,
           types: j.types.map((t) => t.type.name),
         };
-        try { localStorage.setItem("fx:" + s, JSON.stringify(d)); } catch (e) {}
+        try { localStorage.setItem("fx2:" + s, JSON.stringify(d)); } catch (e) {}
         return d;
       } catch (e) {}
     }
@@ -62,11 +64,14 @@
 
   function card(m, d) {
     const types = (d && d.types) || [];
-    const art = d && d.img ? `<img src="${esc(d.img)}" alt="${esc(m.species)}" loading="lazy">` : `<span class="mon-fallback">?</span>`;
+    const src = d && d.id ? CHAMP + d.id + ".png" : (d && d.img) || "";
+    const art = src
+      ? `<img src="${src}" data-fb="${esc((d && d.img) || "")}" alt="${esc(m.species)}" loading="lazy" onerror="var f=this.dataset.fb;if(f&&this.src!==f){this.src=f}else{this.remove()}">`
+      : `<span class="mon-fallback">?</span>`;
     const item = m.item ? `<span class="mon-item"><img src="${ITEMS + slug(m.item)}.png" alt="" loading="lazy" onerror="this.remove()"><span>${esc(m.item)}</span></span>` : "";
     const sub = [m.ability, m.nature].filter(Boolean).map(esc).join(" · ");
-    return `<div class="mon-card ${types[0] ? "type-" + types[0] : ""}">
-      <div class="mon-art">${art}</div>
+    return `<div class="mon-card"${types[0] ? ` style="--tc:var(--t-${types[0]})"` : ""}>
+      <div class="mon-art">${art}${megaSlug(m) ? MEGA : ""}</div>
       <h3 class="mon-name">${esc(m.species)}</h3>
       <div class="mon-types">${types.map((t) => `<span class="type-pill type-${t}">${TYPES[t] || t}</span>`).join("")}</div>
       ${item}${sub ? `<p class="mon-sub">${sub}</p>` : ""}
@@ -74,15 +79,8 @@
     </div>`;
   }
 
-  // Vista previa: seis paneles con el arte de cada Pokémon (se ve con el equipo cerrado)
-  const MEGA = '<span class="tp-mega" title="Mega Evolución"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43e0c8"/><stop offset=".55" stop-color="#b48cff"/><stop offset="1" stop-color="#ff8fb8"/></linearGradient></defs><path d="M12 1.5C5.5 6 4.5 14.5 12 22.5c7.500-8 6.500-16.500 0-21Z" fill="url(#tpg)"/><path d="M12 6v11" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg></span>';
-  function preview(mons, data) {
-    return '<div class="team-preview" aria-hidden="true">' + mons.map((m, i) => {
-      const d = data[i] || {}, t = (d.types || [])[0];
-      return `<div class="tp-slot${t ? " type-" + t : ""}">${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : ""}${megaSlug(m) ? MEGA : ""}<span class="tp-name">${esc(m.species)}</span></div>`;
-    }).join("") + "</div>";
-  }
-
+  // Icono de Mega Evolución para los paneles
+  const MEGA = '<span class="mon-mega" title="Mega Evolución"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43e0c8"/><stop offset=".55" stop-color="#b48cff"/><stop offset="1" stop-color="#ff8fb8"/></linearGradient></defs><path d="M12 1.5C5.5 6 4.5 14.5 12 22.5c7.500-8 6.500-16.500 0-21Z" fill="url(#tpg)"/><path d="M12 6v11" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg></span>';
   document.querySelectorAll("[data-paste]").forEach(async (grid) => {
     try {
       const res = await fetch(grid.dataset.paste);
@@ -92,8 +90,6 @@
       if (!mons.length) throw new Error("vacío");
       const data = await Promise.all(mons.map((m) => getMon(formSlugs(m))));
       grid.innerHTML = mons.map((m, i) => card(m, data[i])).join("");
-      const head = grid.closest(".team-card").querySelector("summary");
-      if (head && !head.querySelector(".team-preview")) head.insertAdjacentHTML("beforeend", preview(mons, data));
       const btn = grid.closest(".team-card").querySelector(".team-copy");
       if (btn && navigator.clipboard) {
         btn.hidden = false;
