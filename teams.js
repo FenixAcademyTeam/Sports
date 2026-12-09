@@ -1,7 +1,7 @@
 // Fénix Academy — equipos: lee un pokepaste (txt) y dibuja cada Pokémon con PokeAPI
 (() => {
   const API = "https://pokeapi.co/api/v2/pokemon/";
-  const CHAMP = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/icons/";
+  const CHAMP = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/champions/";
   const ITEMS = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/";
   const TYPES = { normal:"Normal", fire:"Fuego", water:"Agua", grass:"Planta", electric:"Eléctrico", ice:"Hielo",
     fighting:"Lucha", poison:"Veneno", ground:"Tierra", flying:"Volador", psychic:"Psíquico", bug:"Bicho",
