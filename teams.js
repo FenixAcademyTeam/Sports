@@ -28,11 +28,15 @@
   }
 
   // Intenta primero la forma Mega (si el objeto es su megapiedra), luego la especie base
-  function formSlugs(m) {
+  function megaSlug(m) {
     const base = slug(m.species), it = m.item.toLowerCase();
     const mm = it.match(/^(.+?)ite(?: ([xy]))?$/);
+    return mm && it !== "eviolite" && slug(mm[1]) === base ? base + "-mega" + (mm[2] ? "-" + mm[2] : "") : null;
+  }
+  function formSlugs(m) {
+    const base = slug(m.species);
     const out = [];
-    if (mm && it !== "eviolite" && slug(mm[1]) === base) out.push(base + "-mega" + (mm[2] ? "-" + mm[2] : ""));
+    if (megaSlug(m)) out.push(megaSlug(m));
     out.push(base);
     if (base.includes("-")) out.push(base.split("-")[0]);
     return out;
@@ -70,6 +74,15 @@
     </div>`;
   }
 
+  // Vista previa: seis paneles con el arte de cada Pokémon (se ve con el equipo cerrado)
+  const MEGA = '<span class="tp-mega" title="Mega Evolución"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43e0c8"/><stop offset=".55" stop-color="#b48cff"/><stop offset="1" stop-color="#ff8fb8"/></linearGradient></defs><path d="M12 1.5C5.5 6 4.5 14.5 12 22.5c7.500-8 6.500-16.500 0-21Z" fill="url(#tpg)"/><path d="M12 6v11" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></svg></span>';
+  function preview(mons, data) {
+    return '<div class="team-preview" aria-hidden="true">' + mons.map((m, i) => {
+      const d = data[i] || {}, t = (d.types || [])[0];
+      return `<div class="tp-slot${t ? " type-" + t : ""}">${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy">` : ""}${megaSlug(m) ? MEGA : ""}<span class="tp-name">${esc(m.species)}</span></div>`;
+    }).join("") + "</div>";
+  }
+
   document.querySelectorAll("[data-paste]").forEach(async (grid) => {
     try {
       const res = await fetch(grid.dataset.paste);
@@ -79,6 +92,8 @@
       if (!mons.length) throw new Error("vacío");
       const data = await Promise.all(mons.map((m) => getMon(formSlugs(m))));
       grid.innerHTML = mons.map((m, i) => card(m, data[i])).join("");
+      const head = grid.closest(".team-card").querySelector("summary");
+      if (head && !head.querySelector(".team-preview")) head.insertAdjacentHTML("beforeend", preview(mons, data));
       const btn = grid.closest(".team-card").querySelector(".team-copy");
       if (btn && navigator.clipboard) {
         btn.hidden = false;

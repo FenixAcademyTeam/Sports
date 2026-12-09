@@ -1263,3 +1263,31 @@ details.team-card{ padding:0; }
 .tl-stats strong{ font-family:var(--font-display); font-size:1.3rem; }
 .tl-stats small{ font-size:0.78rem; color:var(--text-dim); }
 @media (max-width:760px){ .tl-players{ grid-template-columns:1fr; } .tl-body{ padding:18px 16px 8px; } }
+
+/* Equipos: vista previa en paneles (visible con la tarjeta cerrada) */
+.team-preview{ flex-basis:100%; display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:18px; }
+.team-card[open] .team-preview{ display:none; }
+.tp-slot{
+  position:relative; overflow:hidden; aspect-ratio:1/0.9;
+  background:rgba(0,0,0,0.38); border-top:3px solid var(--tc,var(--accent));
+}
+.tp-slot::before{
+  content:""; position:absolute; left:-8%; bottom:-6%; width:118%; height:72%;
+  border-radius:100% 0 0 0 / 100% 0 0 0;
+  background:color-mix(in srgb,var(--tc,var(--accent)) 26%,#1b1013);
+}
+.tp-slot img{
+  position:absolute; z-index:1; left:50%; bottom:-14%; height:122%; width:auto; max-width:none;
+  transform:translateX(-50%); filter:drop-shadow(0 6px 10px rgba(0,0,0,0.55));
+}
+.tp-name{
+  position:absolute; z-index:2; left:8px; bottom:6px;
+  font-family:var(--font-display); font-weight:700; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase;
+  color:#fff; text-shadow:0 1px 4px rgba(0,0,0,0.9);
+}
+.tp-mega{ position:absolute; z-index:2; top:6px; right:6px; width:22px; height:22px; }
+.tp-mega svg{ width:100%; height:100%; display:block; }
+@media (max-width:900px){
+  .team-preview{ grid-template-columns:repeat(3,1fr); }
+  .tp-slot{ aspect-ratio:1/0.8; }
+}
